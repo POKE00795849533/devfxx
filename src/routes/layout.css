@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+:root {
+	--bg-color: #050505;
+	--text-primary: #e5e5e5;
+	--text-secondary: #a3a3a3;
+	--accent: #ef4444;
+	--accent-dim: #7f1d1d;
+}
+:where(*) {
+	box-sizing: border-box;
+}
+:where(body, html) {
+	background-color: var(--bg-color);
+	color: var(--text-primary);
+	font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+	overflow-x: hidden;
+	cursor: default;
+}
+
+::-webkit-scrollbar {
+	width: 4px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--accent);
+	border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #ff0000;
+	box-shadow: 0 0 10px var(--accent);
+}
+
+.scanlines::before {
+	content: ' ';
+	display: block;
+	position: fixed;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	background:
+		linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+		linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+	z-index: 100;
+	background-size:
+		100% 2px,
+		3px 100%;
+	pointer-events: none;
+}
+
+::selection {
+	background: var(--accent);
+	color: black;
+}
